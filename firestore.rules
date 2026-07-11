@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Standard validation helper for document identifiers to protect against ID injection
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Match each collection and allow necessary reads and writes for sync
+    match /usuarios/{matricula} {
+      allow read, write: if isValidId(matricula);
+    }
+
+    match /lancamentos/{id} {
+      allow read, write: if isValidId(id);
+    }
+
+    match /avisos/{id} {
+      allow read, write: if isValidId(id);
+    }
+
+    match /estatisticas/{id} {
+      allow read, write: if isValidId(id);
+    }
+  }
+}

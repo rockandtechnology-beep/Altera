@@ -1,0 +1,6 @@
+{
+  "name": "ALTERA",
+  "description": "Registro de alterações de serviço do Graduado de Dia - 9º BPM PMMS",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

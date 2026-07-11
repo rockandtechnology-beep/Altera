@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "Usuario": {
+      "title": "Usuario",
+      "description": "Military user registration and profile details",
+      "type": "object",
+      "properties": {
+        "matricula": {
+          "type": "string",
+          "description": "Unique registration ID of the military personnel"
+        },
+        "apelido": {
+          "type": "string",
+          "description": "Service name or badge name"
+        },
+        "contato": {
+          "type": "string",
+          "description": "Contact telephone number"
+        },
+        "senha": {
+          "type": "string",
+          "description": "Access password"
+        },
+        "perfil": {
+          "type": "string",
+          "enum": ["Padrão", "Gestor"],
+          "description": "User role: Standard (Padrão) or Admin (Gestor)"
+        }
+      },
+      "required": ["matricula", "apelido", "contato", "senha", "perfil"]
+    },
+    "Lancamento": {
+      "title": "Lancamento",
+      "description": "Shift alteration log entry",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the log entry"
+        },
+        "data": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD of the alteration"
+        },
+        "horario": {
+          "type": "string",
+          "description": "Time of the alteration in HH:MM format"
+        },
+        "militarMatricula": {
+          "type": "string",
+          "description": "Matricula of the logging officer"
+        },
+        "militarApelido": {
+          "type": "string",
+          "description": "Name of the logging officer"
+        },
+        "categoria": {
+          "type": "string",
+          "description": "Alteration category"
+        },
+        "descricao": {
+          "type": "string",
+          "description": "Detailed text of the alteration"
+        },
+        "arquivos": {
+          "type": "array",
+          "description": "Attached documents and photos in base64 formats"
+        },
+        "criadoEm": {
+          "type": "string",
+          "description": "ISO creation timestamp"
+        }
+      },
+      "required": ["id", "data", "horario", "militarMatricula", "militarApelido", "categoria", "descricao", "criadoEm"]
+    },
+    "Aviso": {
+      "title": "Aviso",
+      "description": "Urgent notification or board announcement",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the notice"
+        },
+        "data": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD of the notice"
+        },
+        "horario": {
+          "type": "string",
+          "description": "Time of notice creation"
+        },
+        "autorMatricula": {
+          "type": "string",
+          "description": "Matricula of the announcer"
+        },
+        "autorApelido": {
+          "type": "string",
+          "description": "Name of the announcer"
+        },
+        "texto": {
+          "type": "string",
+          "description": "Announcement text content"
+        },
+        "lidoPor": {
+          "type": "array",
+          "description": "List of matriculas that read this announcement"
+        },
+        "criadoEm": {
+          "type": "string",
+          "description": "ISO timestamp of announcement creation"
+        }
+      },
+      "required": ["id", "data", "horario", "autorMatricula", "autorApelido", "texto", "lidoPor", "criadoEm"]
+    },
+    "RegistroEstatistica": {
+      "title": "RegistroEstatistica",
+      "description": "Statistics ledger aggregation record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "categoria": {
+          "type": "string"
+        },
+        "militarMatricula": {
+          "type": "string"
+        },
+        "militarApelido": {
+          "type": "string"
+        },
+        "quantidade": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "data", "categoria", "militarMatricula", "militarApelido", "quantidade"]
+    }
+  },
+  "firestore": {
+    "usuarios": {
+      "schema": "Usuario",
+      "description": "Collection of all authorized military users"
+    },
+    "lancamentos": {
+      "schema": "Lancamento",
+      "description": "Collection of operational log entries"
+    },
+    "avisos": {
+      "schema": "Aviso",
+      "description": "Collection of bulletin announcements"
+    },
+    "estatisticas": {
+      "schema": "RegistroEstatistica",
+      "description": "Collection of daily operational counters for statistics views"
+    }
+  }
+}
